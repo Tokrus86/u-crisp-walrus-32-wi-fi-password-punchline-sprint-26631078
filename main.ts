@@ -12,7 +12,14 @@ const parts = [
 const line = parts.join(" ");
 
 // Gate: one line, 1-140 characters, not only whitespace.
-if (line.length < 1 || line.length > 140 || line.trim().length === 0) {
+const MIN_ENTRY_CHARS = 1;
+const MAX_ENTRY_CHARS = 140;
+if (
+  line.length < MIN_ENTRY_CHARS ||
+  line.length > MAX_ENTRY_CHARS ||
+  line.trim().length === 0 ||
+  /[\r\n]/.test(line)
+) {
   throw new Error(`entry line fails gate: ${line.length} chars`);
 }
 
